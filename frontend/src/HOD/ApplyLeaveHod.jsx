@@ -253,12 +253,12 @@ function ApplyLeave() {
   };
 
   return (
-    <div className="p-8 max-w-6xl mx-auto">
-      <h1 className="text-3xl font-bold text-gray-900 mb-6">Apply for Leave</h1>
+    <div className="relative mx-auto max-w-7xl overflow-hidden px-4 py-8 sm:px-6 lg:px-8" style={{ fontFamily: "Manrope, Segoe UI, sans-serif" }}>
+      <h1 className="mb-6 text-3xl font-bold tracking-tight text-slate-900">Apply for Leave</h1>
 
       {/* Leave Balance Card */}
       {leaveBalance.length > 0 && (
-        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+        <div className="mb-6 rounded-3xl border border-white/60 bg-white/60 p-5 shadow-[0_16px_36px_rgba(14,116,144,0.13)] backdrop-blur-2xl">
           <h3 className="font-semibold text-blue-900 mb-2">Your Leave Balance</h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
             {leaveBalance.map((leave) => (
@@ -286,7 +286,7 @@ function ApplyLeave() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="bg-white shadow-lg rounded-xl p-6 border border-gray-200">
+      <form onSubmit={handleSubmit} className="rounded-3xl border border-white/60 bg-white/60 p-6 shadow-[0_18px_44px_rgba(2,132,199,0.15)] backdrop-blur-2xl">
         {/* Leave Type */}
         <div className="mb-6">
           <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -559,14 +559,14 @@ function ApplyLeave() {
               setDescription("");
               setPeriodAdjustments([]);
             }}
-            className="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition"
+            className="rounded-xl border border-slate-300 bg-white px-6 py-2 text-slate-700 transition hover:bg-slate-100"
           >
             Reset
           </button>
           <button
             type="submit"
             disabled={loading}
-            className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
+            className="rounded-xl bg-gradient-to-r from-cyan-500 to-sky-600 px-6 py-2 text-white shadow-sm transition hover:from-cyan-600 hover:to-sky-700 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {loading ? "Submitting..." : "Submit Leave Request"}
           </button>
@@ -577,4 +577,5 @@ function ApplyLeave() {
 }
 
 export default ApplyLeave;
+
 

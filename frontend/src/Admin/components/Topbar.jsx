@@ -11,6 +11,16 @@ function Topbar() {
   const [loading, setLoading] = useState(false);
   const notificationRef = useRef(null);
 
+  // Change Password Modal state
+  const [showPwdModal, setShowPwdModal] = useState(false);
+  const [pwdForm, setPwdForm] = useState({ currentPassword: "", newPassword: "", confirmPassword: "" });
+  const [pwdError, setPwdError] = useState("");
+  const [pwdSuccess, setPwdSuccess] = useState("");
+  const [pwdLoading, setPwdLoading] = useState(false);
+  const [showCurrent, setShowCurrent] = useState(false);
+  const [showNew, setShowNew] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
+
   const user = JSON.parse(localStorage.getItem("user")) || {};
   const userId = user._id || user.id;
 
@@ -153,7 +163,60 @@ const getNotificationIcon = (type) => {
     window.location.href = "/";
   };
 
+  const openPwdModal = () => {
+    setPwdForm({ currentPassword: "", newPassword: "", confirmPassword: "" });
+    setPwdError("");
+    setPwdSuccess("");
+    setOpen(false);
+    setShowPwdModal(true);
+  };
+
+  const handlePwdChange = (e) => {
+    setPwdForm({ ...pwdForm, [e.target.name]: e.target.value });
+    setPwdError("");
+    setPwdSuccess("");
+  };
+
+  const handleChangePassword = async (e) => {
+    e.preventDefault();
+    const { currentPassword, newPassword, confirmPassword } = pwdForm;
+
+    if (!currentPassword || !newPassword || !confirmPassword) {
+      setPwdError("All fields are required.");
+      return;
+    }
+    if (newPassword.length < 6) {
+      setPwdError("New password must be at least 6 characters.");
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setPwdError("New password and confirm password do not match.");
+      return;
+    }
+
+    setPwdLoading(true);
+    try {
+      const res = await axios.post("http://localhost:5000/api/auth/change-password", {
+        userId,
+        currentPassword,
+        newPassword,
+      });
+      if (res.data.success) {
+        setPwdSuccess("Password changed successfully!");
+        setPwdForm({ currentPassword: "", newPassword: "", confirmPassword: "" });
+        setTimeout(() => setShowPwdModal(false), 1500);
+      } else {
+        setPwdError(res.data.message || "Failed to change password.");
+      }
+    } catch (err) {
+      setPwdError(err.response?.data?.message || "Server error. Please try again.");
+    } finally {
+      setPwdLoading(false);
+    }
+  };
+
   return (
+    <>
     <div className="topbar">
       <h3>
         Welcome {name}! <span className="role-tag">({readableRole} Dashboard)</span>
@@ -370,7 +433,7 @@ const getNotificationIcon = (type) => {
             <p>{user.email}</p>
             <p>Role: {readableRole}</p>
 
-            <p className="dropdown-item" onClick={() => alert("Reset Password clicked!")}>
+            <p className="dropdown-item" onClick={openPwdModal}>
               Reset Password
             </p>
 
@@ -381,6 +444,95 @@ const getNotificationIcon = (type) => {
         )}
       </div>
     </div>
+
+      {/* Change Password Modal */}
+      {showPwdModal && (
+        <div
+          onClick={(e) => { if (e.target === e.currentTarget) setShowPwdModal(false); }}
+          style={{
+            position: "fixed", inset: 0, backgroundColor: "rgba(0,0,0,0.5)",
+            display: "flex", alignItems: "center", justifyContent: "center", zIndex: 9999,
+          }}
+        >
+          <div style={{
+            backgroundColor: "#fff", borderRadius: "12px", padding: "32px",
+            width: "100%", maxWidth: "420px", boxShadow: "0 20px 60px rgba(0,0,0,0.25)",
+            position: "relative",
+          }}>
+            {/* Header */}
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "24px" }}>
+              <h2 style={{ margin: 0, fontSize: "20px", fontWeight: "700", color: "#1F2937" }}>Change Password</h2>
+              <button
+                onClick={() => setShowPwdModal(false)}
+                style={{ background: "none", border: "none", fontSize: "22px", cursor: "pointer", color: "#6B7280", lineHeight: 1 }}
+              >&times;</button>
+            </div>
+
+            <form onSubmit={handleChangePassword}>
+              {/* Current Password */}
+              {[{ label: "Current Password", name: "currentPassword", show: showCurrent, toggle: () => setShowCurrent(!showCurrent) },
+                { label: "New Password", name: "newPassword", show: showNew, toggle: () => setShowNew(!showNew) },
+                { label: "Confirm New Password", name: "confirmPassword", show: showConfirm, toggle: () => setShowConfirm(!showConfirm) }
+              ].map(({ label, name, show, toggle }) => (
+                <div key={name} style={{ marginBottom: "18px" }}>
+                  <label style={{ display: "block", marginBottom: "6px", fontSize: "13px", fontWeight: "600", color: "#374151" }}>{label}</label>
+                  <div style={{ position: "relative" }}>
+                    <input
+                      type={show ? "text" : "password"}
+                      name={name}
+                      value={pwdForm[name]}
+                      onChange={handlePwdChange}
+                      placeholder={`Enter ${label.toLowerCase()}`}
+                      style={{
+                        width: "100%", padding: "10px 40px 10px 14px", border: "1px solid #D1D5DB",
+                        borderRadius: "8px", fontSize: "14px", outline: "none", boxSizing: "border-box",
+                        transition: "border-color 0.2s",
+                      }}
+                      onFocus={(e) => e.target.style.borderColor = "#6366F1"}
+                      onBlur={(e) => e.target.style.borderColor = "#D1D5DB"}
+                    />
+                    <button
+                      type="button"
+                      onClick={toggle}
+                      style={{
+                        position: "absolute", right: "10px", top: "50%", transform: "translateY(-50%)",
+                        background: "none", border: "none", cursor: "pointer", color: "#9CA3AF", fontSize: "14px", padding: 0,
+                      }}
+                    >{show ? "🙈" : "👁"}</button>
+                  </div>
+                </div>
+              ))}
+
+              {/* Error / Success */}
+              {pwdError && (
+                <div style={{ backgroundColor: "#FEE2E2", color: "#B91C1C", padding: "10px 14px", borderRadius: "8px", fontSize: "13px", marginBottom: "16px" }}>
+                  {pwdError}
+                </div>
+              )}
+              {pwdSuccess && (
+                <div style={{ backgroundColor: "#D1FAE5", color: "#065F46", padding: "10px 14px", borderRadius: "8px", fontSize: "13px", marginBottom: "16px" }}>
+                  {pwdSuccess}
+                </div>
+              )}
+
+              {/* Submit */}
+              <button
+                type="submit"
+                disabled={pwdLoading}
+                style={{
+                  width: "100%", padding: "12px", background: pwdLoading ? "#A5B4FC" : "linear-gradient(135deg, #6366F1, #4F46E5)",
+                  color: "#fff", border: "none", borderRadius: "8px", fontSize: "15px",
+                  fontWeight: "600", cursor: pwdLoading ? "not-allowed" : "pointer",
+                  transition: "opacity 0.2s",
+                }}
+              >
+                {pwdLoading ? "Changing..." : "Change Password"}
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 

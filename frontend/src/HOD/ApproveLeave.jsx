@@ -309,7 +309,7 @@ function ApproveLeave() {
 
     return (
       <React.Fragment key={request._id}>
-        <tr className="hover:bg-gray-50">
+        <tr className="border-t border-white/45 transition hover:bg-white/40">
           <td className="px-4 py-3 text-sm text-gray-900">
             <div className="font-semibold">{request.employeeId?.name || "N/A"}</div>
             <div className="text-gray-500 text-xs">{request.employeeId?.email || ""}</div>
@@ -373,7 +373,7 @@ function ApproveLeave() {
                   setEditingRequestId(null);
                 }
               }}
-              className="px-3 py-1 rounded-lg text-xs bg-blue-600 text-white hover:bg-blue-700 transition"
+              className="rounded-lg bg-gradient-to-r from-cyan-500 to-sky-600 px-3 py-1 text-xs font-semibold text-white shadow-sm transition hover:from-cyan-600 hover:to-sky-700"
             >
               {isSelected ? "Close" : isPostApproval ? "Arrange Substitutes" : "Review"}
             </button>
@@ -581,7 +581,7 @@ function ApproveLeave() {
   };
 
   const tableHeader = (showSubstitution) => (
-    <thead className="bg-gray-100">
+    <thead className="bg-white/65">
       <tr>
         <th className="px-4 py-3 text-left text-sm font-medium text-gray-700">Employee</th>
         <th className="px-4 py-3 text-left text-sm font-medium text-gray-700">Leave Type</th>
@@ -595,14 +595,14 @@ function ApproveLeave() {
   );
 
   return (
-    <div className="p-8 max-w-7xl mx-auto">
+    <div className="relative mx-auto max-w-7xl overflow-hidden px-4 py-8 sm:px-6 lg:px-8" style={{ fontFamily: "Manrope, Segoe UI, sans-serif" }}>
       <div className="flex items-center justify-between mb-6">
         <h1 className="text-3xl font-bold text-gray-900">
           Approve Leave Requests
         </h1>
         <button
           onClick={loadPendingRequests}
-          className="px-4 py-2 bg-blue-50 text-blue-600 rounded-lg text-sm font-semibold hover:bg-blue-100 transition"
+          className="rounded-xl bg-gradient-to-r from-cyan-500 to-sky-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:from-cyan-600 hover:to-sky-700"
         >
           ↺ Refresh
         </button>
@@ -610,13 +610,13 @@ function ApproveLeave() {
 
       {/* SECTION 1: Pending Approval Requests */}
       {pendingApproval.length === 0 ? (
-        <div className="bg-white shadow-lg rounded-xl p-8 border border-gray-200 text-center mb-6">
+        <div className="rounded-3xl border border-white/60 bg-white/55 p-8 text-center shadow-[0_16px_36px_rgba(14,116,144,0.13)] backdrop-blur-2xl mb-6">
           <p className="text-gray-500 text-lg">No leave requests pending your approval.</p>
         </div>
       ) : (
-        <div className="bg-white shadow-lg rounded-xl border border-gray-200 mb-8">
-          <div className="px-6 py-4 border-b border-gray-200 bg-gray-50 rounded-t-xl">
-            <h2 className="text-lg font-bold text-gray-800">📋 Pending Approval</h2>
+        <div className="overflow-hidden rounded-3xl border border-white/60 bg-white/55 shadow-[0_18px_44px_rgba(2,132,199,0.15)] backdrop-blur-2xl mb-8">
+          <div className="border-b border-white/50 bg-white/55 px-6 py-4">
+            <h2 className="text-lg font-bold text-slate-800">Pending Approval</h2>
             <p className="text-xs text-gray-500 mt-0.5">
               Non-emergency leaves appear here only after all substitutes have accepted. Emergency leaves appear immediately.
             </p>
@@ -634,9 +634,9 @@ function ApproveLeave() {
 
       {/* SECTION 2: Post-Approval Emergency Substitute Arrangement */}
       {postApprovalEmergency.length > 0 && (
-        <div className="bg-white shadow-lg rounded-xl border border-purple-200 mb-8">
-          <div className="px-6 py-4 border-b border-purple-100 bg-purple-50 rounded-t-xl">
-            <h2 className="text-lg font-bold text-purple-800">🚨 Emergency Leaves — Arrange Substitutes</h2>
+        <div className="overflow-hidden rounded-3xl border border-white/60 bg-white/55 shadow-[0_18px_44px_rgba(2,132,199,0.15)] backdrop-blur-2xl mb-8">
+          <div className="border-b border-white/50 bg-white/55 px-6 py-4">
+            <h2 className="text-lg font-bold text-slate-800">Emergency Leaves - Arrange Substitutes</h2>
             <p className="text-xs text-purple-600 mt-0.5">
               These emergency leaves have been approved by you and forwarded to the Director.
               You can now arrange substitute faculty on behalf of the employee.
@@ -657,3 +657,4 @@ function ApproveLeave() {
 }
 
 export default ApproveLeave;
+

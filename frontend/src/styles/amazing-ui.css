@@ -338,6 +338,70 @@ body {
   transform: translateX(4px);
 }
 
+/* Glass submenu panels */
+.amazing-submenu-panel {
+  position: relative;
+  padding: 8px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0.35) 100%
+  );
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 10px 24px rgba(76, 29, 149, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.amazing-submenu-panel::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.65), rgba(139, 92, 246, 0.75));
+}
+
+.academic-submenu-glass .amazing-nav-link {
+  margin-left: 8px;
+  min-height: 36px;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+  background: rgba(255, 255, 255, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+  transform: translateX(0);
+}
+
+.academic-submenu-glass .amazing-nav-link:hover {
+  color: #111827;
+  background: linear-gradient(
+    135deg,
+    rgba(191, 219, 254, 0.6) 0%,
+    rgba(216, 180, 254, 0.52) 100%
+  );
+  border-color: rgba(167, 139, 250, 0.45);
+  box-shadow: 0 10px 22px rgba(79, 70, 229, 0.18);
+  transform: translateX(6px) scale(1.01);
+}
+
+.academic-submenu-glass .amazing-nav-link.active {
+  color: #ffffff;
+  background: linear-gradient(135deg, #3b82f6 0%, #7c3aed 100%);
+  border-color: rgba(255, 255, 255, 0.42);
+  box-shadow:
+    0 10px 26px rgba(59, 130, 246, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transform: translateX(6px);
+}
+
 /* 🎨 AMAZING LOADING SPINNER */
 .amazing-spinner {
   display: inline-block;

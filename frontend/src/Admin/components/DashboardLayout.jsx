@@ -94,7 +94,14 @@ function Sidebar() {
   const contains = (text, value) => {
     return text?.includes(value);
   };
-  const MenuSection = ({ title, children, isOpen, onToggle, icon = null }) => (
+  const MenuSection = ({
+    title,
+    children,
+    isOpen,
+    onToggle,
+    icon = null,
+    submenuClassName = "",
+  }) => (
     <div>
       <button
         onClick={onToggle}
@@ -114,7 +121,7 @@ function Sidebar() {
         </svg>
       </button>
       {isOpen && (
-        <div className="ml-4 mt-1 space-y-1">
+        <div className={`amazing-submenu-panel ml-3 mt-2 space-y-1 ${submenuClassName}`}>
           {children}
         </div>
       )}
@@ -183,9 +190,10 @@ function Sidebar() {
               <NavLinkItem to="leave-report">Leave Reports</NavLinkItem>
             </MenuSection>
 
-            <NavLinkItem to="profile" icon="👤">
+
+            {/* <NavLinkItem to="profile" icon="👤">
               My Profile
-            </NavLinkItem>
+            </NavLinkItem> */}
           </>
         )}
 
@@ -256,7 +264,7 @@ function Sidebar() {
               icon="📊"
             >
               <NavLinkItem to="approve-leave">
-                Approve Leave
+                Requested  Leaves
               </NavLinkItem>
               <NavLinkItem to="view-department-leaves">Department Leaves</NavLinkItem>
 {normalizedDept && serviceHodDepartments.some(d => contains(normalizedDept, d)) ? (
@@ -275,6 +283,7 @@ function Sidebar() {
                 title="Academic"
                 isOpen={SubjectMenuOpen}
                 onToggle={() => setSubjectMenuOpen(!SubjectMenuOpen)}
+                submenuClassName="academic-submenu-glass"
                 icon="📚"
               >
                 <NavLinkItem to="add-sub">Add Subject</NavLinkItem>
@@ -336,17 +345,33 @@ function Sidebar() {
 }
 
 function DashboardLayout() {
+  const user = JSON.parse(localStorage.getItem("user")) || {};
+  const userRole = (user.role || "").toLowerCase();
+  const isHod = userRole === "hod";
+
   return (
-    <div className="min-h-screen flex" style={{ background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' }}>
+    <div
+      className={`min-h-screen flex ${
+        isHod
+          ? "bg-[radial-gradient(circle_at_18%_14%,rgba(224,242,254,0.85),transparent_32%),radial-gradient(circle_at_85%_16%,rgba(125,211,252,0.45),transparent_34%),radial-gradient(circle_at_50%_88%,rgba(186,230,253,0.55),transparent_38%)]"
+          : ""
+      }`}
+      style={!isHod ? { background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)" } : undefined}
+    >
       {/* Fixed Sidebar */}
       <div className="w-64 flex-shrink-0 fixed left-0 top-0 h-full z-50">
         <Sidebar />
       </div>
 
       {/* Main Content with Left Margin */}
-      <div className="flex-1 flex flex-col ml-64" style={{ background: 'rgba(255, 255, 255, 0.95)', backdropFilter: 'blur(10px)', minHeight: '100vh' }}>
+      <div
+        className={`flex-1 flex flex-col ml-64 ${
+          isHod ? "bg-white/65 backdrop-blur-xl" : ""
+        }`}
+        style={!isHod ? { background: "rgba(255, 255, 255, 0.95)", backdropFilter: "blur(10px)", minHeight: "100vh" } : { minHeight: "100vh" }}
+      >
         <Topbar />
-        <main className="flex-1 p-6">
+        <main className={`flex-1 ${isHod ? "px-4 py-5 sm:px-6 lg:px-8" : "p-6"}`}>
           <div className="max-w-7xl mx-auto">
             <Outlet />
           </div>

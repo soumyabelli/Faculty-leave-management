@@ -7,28 +7,30 @@ import axios from 'axios';
 const StatCard = ({ label, value, icon, color, sub }) => (
   <div
     style={{
-      background: '#fff',
-      borderRadius: 16,
+      background: `linear-gradient(145deg, rgba(255,255,255,0.96), ${color}18)`,
+      border: `1px solid ${color}30`,
+      borderRadius: 18,
       padding: '20px 24px',
-      boxShadow: '0 2px 12px rgba(0,0,0,0.07)',
+      boxShadow: '0 14px 30px rgba(14,116,144,0.14)',
       borderLeft: `5px solid ${color}`,
       display: 'flex',
       alignItems: 'center',
       gap: 16,
-      transition: 'transform .18s, box-shadow .18s',
+      backdropFilter: 'blur(16px)',
+      transition: 'transform .2s, box-shadow .2s, background .2s',
     }}
-    onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = '0 6px 24px rgba(0,0,0,0.12)'; }}
-    onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 2px 12px rgba(0,0,0,0.07)'; }}
+    onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = '0 22px 44px rgba(14,116,144,0.2)'; }}
+    onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 14px 30px rgba(14,116,144,0.14)'; }}
   >
     <div style={{
       width: 52, height: 52, borderRadius: 12,
-      background: color + '18',
+      background: color + '20',
       display: 'flex', alignItems: 'center', justifyContent: 'center',
       fontSize: 24, flexShrink: 0
     }}>{icon}</div>
     <div>
       <div style={{ fontSize: 28, fontWeight: 800, color: '#1a1a2e', lineHeight: 1 }}>{value}</div>
-      <div style={{ fontSize: 13, fontWeight: 600, color: '#64748b', marginTop: 4 }}>{label}</div>
+      <div style={{ fontSize: 11, fontWeight: 700, color: '#475569', marginTop: 4, letterSpacing: '.06em', textTransform: 'uppercase' }}>{label}</div>
       {sub && <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 2 }}>{sub}</div>}
     </div>
   </div>
@@ -40,19 +42,21 @@ const ActionCard = ({ icon, title, desc, link, badge, color = '#667eea' }) => {
     <div
       onClick={() => navigate(link)}
       style={{
-        background: '#fff',
-        border: '1.5px solid #e8eaf6',
-        borderRadius: 14,
+        background: 'linear-gradient(145deg, rgba(255,255,255,0.84), rgba(255,255,255,0.62))',
+        border: '1.5px solid rgba(255,255,255,0.7)',
+        borderRadius: 16,
         padding: '16px 20px',
         cursor: 'pointer',
         display: 'flex',
         alignItems: 'center',
         gap: 14,
-        transition: 'all .18s',
+        transition: 'all .2s',
         position: 'relative',
+        backdropFilter: 'blur(12px)',
+        boxShadow: '0 10px 22px rgba(14,116,144,0.1)',
       }}
-      onMouseEnter={e => { e.currentTarget.style.borderColor = color; e.currentTarget.style.background = color + '08'; e.currentTarget.style.transform = 'translateX(3px)'; }}
-      onMouseLeave={e => { e.currentTarget.style.borderColor = '#e8eaf6'; e.currentTarget.style.background = '#fff'; e.currentTarget.style.transform = 'translateX(0)'; }}
+      onMouseEnter={e => { e.currentTarget.style.borderColor = color; e.currentTarget.style.background = 'linear-gradient(145deg, rgba(255,255,255,0.95), ' + color + '16)'; e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = '0 16px 30px rgba(14,116,144,0.16)'; }}
+      onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.7)'; e.currentTarget.style.background = 'linear-gradient(145deg, rgba(255,255,255,0.84), rgba(255,255,255,0.62))'; e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 10px 22px rgba(14,116,144,0.1)'; }}
     >
       <span style={{ fontSize: 28 }}>{icon}</span>
       <div style={{ flex: 1 }}>
@@ -67,7 +71,7 @@ const ActionCard = ({ icon, title, desc, link, badge, color = '#667eea' }) => {
           flexShrink: 0
         }}>{badge}</span>
       )}
-      <span style={{ color: '#94a3b8', fontSize: 18, flexShrink: 0 }}>›</span>
+      <span style={{ color: '#94a3b8', fontSize: 18, flexShrink: 0 }}>></span>
     </div>
   );
 };
@@ -194,36 +198,51 @@ function HodDashboard({ user }) {
   const s = stats || {};
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
-      {/* KPI Row */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))', gap: 16 }}>
-        <StatCard label="Total Faculty" value={s.totalFaculty ?? '—'} icon="👩‍🏫" color="#667eea" sub={s.departmentName} />
-        <StatCard label="Available Today" value={s.availableFaculty ?? '—'} icon="✅" color="#10b981" />
-        <StatCard label="On Leave" value={s.facultyOnLeave ?? '—'} icon="🏖️" color="#f59e0b" />
-        <StatCard label="Pending Approvals" value={s.pendingLeaves ?? '—'} icon="⏳" color="#ef4444" />
-        <StatCard label="Approved Leaves" value={s.approvedLeaves ?? '—'} icon="✔️" color="#06b6d4" />
-        <StatCard label="Rejected Leaves" value={s.rejectedLeaves ?? '—'} icon="❌" color="#8b5cf6" />
-      </div>
-
-      {/* Quick Actions */}
-      <div>
-        <SectionTitle>Quick Actions</SectionTitle>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))', gap: 12 }}>
-          <ActionCard icon="✅" title="Approve Leave" desc="Review pending leave requests" link="/hod/dashboard/approve-leave" badge={s.pendingLeaves} color="#ef4444" />
-          <ActionCard icon="📊" title="Department Leaves" desc="View all department leave history" link="/hod/dashboard/view-department-leaves" color="#667eea" />
-          <ActionCard icon="👥" title="Faculty List" desc="View all department faculty" link="/hod/dashboard/faculty-list" color="#06b6d4" />
-          <ActionCard icon="✍️" title="Apply Leave" desc="Apply for your own leave" link="/hod/dashboard/apply-leave-hod" color="#10b981" />
-          <ActionCard icon="🔄" title="Substitution Requests" desc="Review substitution assignments" link="/hod/dashboard/substitution-details" color="#8b5cf6" />
+      <div style={{
+        background: 'linear-gradient(145deg, rgba(255,255,255,0.78), rgba(255,255,255,0.56))',
+        border: '1px solid rgba(255,255,255,0.65)',
+        borderRadius: 20,
+        padding: 16,
+        boxShadow: '0 18px 34px rgba(14,116,144,0.12)',
+        backdropFilter: 'blur(14px)'
+      }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))', gap: 14 }}>
+          <StatCard label="Total Faculty" value={s.totalFaculty ?? '-'} icon="TF" color="#667eea" sub={s.departmentName} />
+          <StatCard label="Available Today" value={s.availableFaculty ?? '-'} icon="AV" color="#10b981" />
+          <StatCard label="On Leave" value={s.facultyOnLeave ?? '-'} icon="LV" color="#f59e0b" />
+          <StatCard label="Pending Approvals" value={s.pendingLeaves ?? '-'} icon="PD" color="#ef4444" />
+          <StatCard label="Approved Leaves" value={s.approvedLeaves ?? '-'} icon="OK" color="#06b6d4" />
+          <StatCard label="Rejected Leaves" value={s.rejectedLeaves ?? '-'} icon="NO" color="#8b5cf6" />
         </div>
       </div>
 
-      {/* Faculty on Leave Today */}
+      <div>
+        <SectionTitle>Quick Actions</SectionTitle>
+        <div style={{
+          background: 'linear-gradient(145deg, rgba(255,255,255,0.76), rgba(255,255,255,0.52))',
+          border: '1px solid rgba(255,255,255,0.65)',
+          borderRadius: 18,
+          padding: 14,
+          boxShadow: '0 14px 28px rgba(14,116,144,0.1)',
+          backdropFilter: 'blur(14px)'
+        }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))', gap: 12 }}>
+            <ActionCard icon="AP" title="Approve Leave" desc="Review pending leave requests" link="/hod/dashboard/approve-leave" badge={s.pendingLeaves} color="#ef4444" />
+            <ActionCard icon="DL" title="Department Leaves" desc="View all department leave history" link="/hod/dashboard/view-department-leaves" color="#667eea" />
+            <ActionCard icon="FL" title="Faculty List" desc="View all department faculty" link="/hod/dashboard/faculty-list" color="#06b6d4" />
+            <ActionCard icon="AL" title="Apply Leave" desc="Apply for your own leave" link="/hod/dashboard/apply-leave-hod" color="#10b981" />
+            <ActionCard icon="SR" title="Substitution Requests" desc="Review substitution assignments" link="/hod/dashboard/substitution-details" color="#8b5cf6" />
+          </div>
+        </div>
+      </div>
+
       {s.absenceDetails && s.absenceDetails.length > 0 && (
         <div>
           <SectionTitle>Faculty Currently on Approved Leave</SectionTitle>
-          <div style={{ background: '#fff', borderRadius: 16, boxShadow: '0 2px 12px rgba(0,0,0,0.07)', overflow: 'hidden' }}>
+          <div style={{ background: 'linear-gradient(145deg, rgba(255,255,255,0.85), rgba(255,255,255,0.65))', border: '1px solid rgba(255,255,255,0.7)', borderRadius: 18, boxShadow: '0 14px 30px rgba(14,116,144,0.12)', overflow: 'hidden', backdropFilter: 'blur(14px)' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
-                <tr style={{ background: 'linear-gradient(90deg,#f59e0b,#ef4444)' }}>
+                <tr style={{ background: 'linear-gradient(90deg,#06b6d4,#3b82f6)' }}>
                   {['Faculty', 'Role', 'Leave Type', 'From', 'To', 'Days'].map(h => (
                     <th key={h} style={{ padding: '11px 14px', color: '#fff', fontWeight: 700, fontSize: 12, textAlign: 'left' }}>{h}</th>
                   ))}
@@ -250,14 +269,13 @@ function HodDashboard({ user }) {
         </div>
       )}
 
-      {/* Available Faculty */}
       {s.availableFacultyList && s.availableFacultyList.length > 0 && (
         <div>
           <SectionTitle>Faculty Available Today ({s.availableFacultyList.length})</SectionTitle>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(200px,1fr))', gap: 10 }}>
             {s.availableFacultyList.map((f, i) => (
-              <div key={i} style={{ background: '#f0fdf4', border: '1.5px solid #bbf7d0', borderRadius: 10, padding: '10px 14px', display: 'flex', alignItems: 'center', gap: 10 }}>
-                <div style={{ width: 34, height: 34, borderRadius: '50%', background: '#10b981', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: 700, fontSize: 15, flexShrink: 0 }}>
+              <div key={i} style={{ background: 'linear-gradient(145deg, rgba(255,255,255,0.78), rgba(240,253,250,0.82))', border: '1.5px solid rgba(16,185,129,0.25)', borderRadius: 12, padding: '10px 14px', display: 'flex', alignItems: 'center', gap: 10, boxShadow: '0 10px 20px rgba(16,185,129,0.08)' }}>
+                <div style={{ width: 34, height: 34, borderRadius: '50%', background: 'linear-gradient(135deg,#10b981,#0ea5a4)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: 700, fontSize: 15, flexShrink: 0 }}>
                   {f.name?.charAt(0)?.toUpperCase()}
                 </div>
                 <div>
@@ -272,7 +290,6 @@ function HodDashboard({ user }) {
     </div>
   );
 }
-
 // DIRECTOR DASHBOARD
 function DirectorDashboard({ user }) {
   const [stats, setStats] = useState(null);
@@ -493,11 +510,19 @@ const EnterpriseDashboardHome = () => {
   };
 
   return (
-    <div style={{ padding: '0 4px' }}>
+    <div style={{ padding: '0 4px', position: 'relative' }}>
+      <div style={{
+        position: 'absolute',
+        inset: 0,
+        pointerEvents: 'none',
+        background: 'radial-gradient(circle at 16% 12%, rgba(255,255,255,0.5), transparent 34%), radial-gradient(circle at 82% 14%, rgba(56,189,248,0.2), transparent 30%), radial-gradient(circle at 42% 86%, rgba(103,232,249,0.18), transparent 38%)'
+      }} />
       {/* Page Header */}
       <div style={{
-        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-        borderRadius: 20,
+        position: 'relative',
+        background: 'linear-gradient(135deg, #0ea5e9 0%, #2563eb 45%, #4f46e5 100%)',
+        border: '1px solid rgba(255,255,255,0.45)',
+        borderRadius: 24,
         padding: '28px 32px',
         marginBottom: 28,
         color: '#fff',
@@ -516,8 +541,9 @@ const EnterpriseDashboardHome = () => {
           </p>
         </div>
         <div style={{
-          background: 'rgba(255,255,255,0.15)',
-          borderRadius: 12,
+          background: 'rgba(255,255,255,0.18)',
+          border: '1px solid rgba(255,255,255,0.35)',
+          borderRadius: 14,
           padding: '10px 20px',
           backdropFilter: 'blur(8px)',
           fontSize: 13,
@@ -537,3 +563,5 @@ const EnterpriseDashboardHome = () => {
 };
 
 export default EnterpriseDashboardHome;
+
+

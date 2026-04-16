@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import { FiCalendar, FiClock, FiGrid, FiSave } from "react-icons/fi";
 
 const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const PERIODS = [1, 2, 3, 4, 5, 6];
@@ -215,20 +216,55 @@ export default function AddTimetable() {
   };
 
   return (
-    <div className="p-8 bg-gray-50 min-h-screen">
-      <div className="max-w-6xl mx-auto bg-white shadow-lg rounded-xl p-6 border border-gray-100">
+    <div
+      className="relative mx-auto max-w-7xl overflow-hidden px-4 py-8 sm:px-6 lg:px-8"
+      style={{ fontFamily: "Manrope, Segoe UI, sans-serif" }}
+    >
+      <div className="pointer-events-none absolute -left-28 -top-20 h-80 w-80 rounded-full bg-cyan-300/30 blur-3xl" />
+      <div className="pointer-events-none absolute right-0 top-10 h-96 w-96 rounded-full bg-sky-300/25 blur-3xl" />
+      <div className="pointer-events-none absolute bottom-0 left-1/3 h-96 w-96 rounded-full bg-blue-200/30 blur-3xl" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_16%_18%,rgba(255,255,255,0.5),transparent_34%),radial-gradient(circle_at_86%_12%,rgba(34,211,238,0.22),transparent_32%),radial-gradient(circle_at_46%_86%,rgba(56,189,248,0.16),transparent_38%)]" />
 
-        <h2 className="text-2xl font-bold text-blue-700 mb-4 text-center">
-          Create Timetable
-        </h2>
-
-        <p className="font-semibold text-green-700 mb-4 text-center">
-          Department: {departments.find((d) => d._id === selectedDept)?.departmentName}
-        </p>
-
-        <div className="mb-6 text-center flex gap-4 justify-center items-center">
+      <section className="relative mb-6 overflow-hidden rounded-3xl border border-white/60 bg-white/55 p-6 shadow-[0_20px_45px_rgba(2,132,199,0.16)] backdrop-blur-2xl">
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/40 via-white/12 to-cyan-100/10" />
+        <div className="relative flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <label className="font-semibold mr-3">Class:</label>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500">
+              HOD Control Desk
+            </p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">
+              Create Timetable
+            </h2>
+            <p className="mt-2 text-sm font-semibold text-emerald-700">
+              Department:{" "}
+              {departments.find((d) => d._id === selectedDept)?.departmentName}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-4 rounded-2xl border border-white/65 bg-white/65 px-5 py-4 shadow-[0_8px_24px_rgba(6,182,212,0.16)] backdrop-blur-xl">
+            <div className="rounded-xl bg-gradient-to-r from-cyan-400 to-sky-500 p-2.5 text-white shadow-sm">
+              <FiCalendar className="text-lg" />
+            </div>
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+                Grid Status
+              </p>
+              <p className="flex items-center gap-1.5 text-2xl font-bold text-slate-900">
+                <FiGrid className="text-cyan-500" />
+                {DAYS.length * PERIODS.length}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="relative mb-6 overflow-hidden rounded-3xl border border-white/60 bg-white/55 p-5 shadow-[0_18px_40px_rgba(14,116,144,0.13)] backdrop-blur-2xl">
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/35 via-white/10 to-cyan-100/10" />
+        <div className="relative grid grid-cols-1 gap-3 md:grid-cols-2">
+          <div>
+            <label className="mb-1 block text-sm font-semibold text-slate-700">
+              Class
+            </label>
             <select
               value={selectedClass}
               onChange={(e) => {
@@ -238,7 +274,7 @@ export default function AddTimetable() {
                 setValidationError("");
                 setAlreadyExists(false);
               }}
-              className="border border-gray-300 p-2 rounded-lg w-60 shadow-sm"
+              className="w-full rounded-2xl border border-white/70 bg-white/80 px-4 py-3 text-sm font-medium text-slate-800 shadow-sm outline-none backdrop-blur-lg transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-100"
             >
               <option value="">-- Select Class --</option>
               {availableClasses.map((c, i) => (
@@ -249,60 +285,73 @@ export default function AddTimetable() {
             </select>
           </div>
 
-          {selectedClass && (
-            <div>
-              <label className="font-semibold mr-3">Semester:</label>
-              <select
-                value={selectedSemester}
-                onChange={(e) => {
-                  setSelectedSemester(e.target.value);
-                  setGridData({});
-                  setValidationError("");
-                  setAlreadyExists(false);
-                }}
-                className="border border-gray-300 p-2 rounded-lg w-48 shadow-sm"
-              >
-                <option value="">-- Select Semester --</option>
-                {[1, 2, 3, 4, 5, 6, 7, 8].map((sem) => (
-                  <option key={sem} value={sem}>
-                    Semester {sem}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
+          <div>
+            <label className="mb-1 block text-sm font-semibold text-slate-700">
+              Semester
+            </label>
+            <select
+              value={selectedSemester}
+              onChange={(e) => {
+                setSelectedSemester(e.target.value);
+                setGridData({});
+                setValidationError("");
+                setAlreadyExists(false);
+              }}
+              className="w-full rounded-2xl border border-white/70 bg-white/80 px-4 py-3 text-sm font-medium text-slate-800 shadow-sm outline-none backdrop-blur-lg transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-100 disabled:cursor-not-allowed disabled:opacity-60"
+              disabled={!selectedClass}
+            >
+              <option value="">-- Select Semester --</option>
+              {[1, 2, 3, 4, 5, 6, 7, 8].map((sem) => (
+                <option key={sem} value={sem}>
+                  Semester {sem}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
+      </section>
 
-        {/* -------- already exists message -------- */}
-        {alreadyExists && (
-          <div className="text-center text-red-600 font-semibold mb-4">
-            Time table already created for this class and semester.
-          </div>
-        )}
+      {alreadyExists && (
+        <div className="relative mb-4 rounded-2xl border border-rose-200/80 bg-rose-50/70 px-4 py-3 text-center text-sm font-semibold text-rose-700 shadow-[0_8px_20px_rgba(244,63,94,0.15)] backdrop-blur-xl">
+          Time table already created for this class and semester.
+        </div>
+      )}
 
-        {validationError && (
-          <div className="text-center text-red-600 font-semibold mb-4">
-            {validationError}
-          </div>
-        )}
+      {validationError && (
+        <div className="relative mb-4 rounded-2xl border border-rose-200/80 bg-rose-50/70 px-4 py-3 text-center text-sm font-semibold text-rose-700 shadow-[0_8px_20px_rgba(244,63,94,0.15)] backdrop-blur-xl">
+          {validationError}
+        </div>
+      )}
 
-        {selectedClass && selectedSemester ? (
-          <>
-            <div className="overflow-x-auto mb-6">
-              <table className="w-full border-collapse shadow-md">
+      {selectedClass && selectedSemester ? (
+        <>
+          <section className="relative overflow-hidden rounded-3xl border border-white/60 bg-white/55 shadow-[0_18px_44px_rgba(2,132,199,0.15)] backdrop-blur-2xl">
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/30 via-transparent to-cyan-100/10" />
+            <div className="relative overflow-x-auto p-3 sm:p-4">
+              <table className="w-full min-w-[980px] border-separate border-spacing-0">
                 <thead>
-                  <tr className="bg-blue-600 text-white text-sm">
-                    <th className="p-2">Day</th>
-                    {PERIODS.map((p) => (
-                      <th key={p} className="p-2">Period {p}</th>
+                  <tr className="bg-gradient-to-r from-cyan-500 to-sky-600 text-xs font-bold uppercase tracking-[0.08em] text-white">
+                    <th className="rounded-l-xl px-4 py-3 text-left">Day</th>
+                    {PERIODS.map((p, index) => (
+                      <th
+                        key={p}
+                        className={`px-4 py-3 text-left ${index === PERIODS.length - 1 ? "rounded-r-xl" : ""}`}
+                      >
+                        <span className="inline-flex items-center gap-1.5">
+                          <FiClock />
+                          Period {p}
+                        </span>
+                      </th>
                     ))}
                   </tr>
                 </thead>
 
                 <tbody>
                   {DAYS.map((day) => (
-                    <tr key={day} className="even:bg-gray-100">
-                      <td className="font-bold bg-gray-200 p-2">{day}</td>
+                    <tr key={day}>
+                      <td className="border-b border-white/40 px-4 py-3 align-top text-sm font-bold text-slate-800">
+                        {day}
+                      </td>
 
                       {PERIODS.map((period) => {
                         const key = `${day}-${period}`;
@@ -311,47 +360,51 @@ export default function AddTimetable() {
                         return (
                           <td
                             key={period}
-                            className={`p-2 border ${hasError ? "border-red-500 bg-red-50" : ""}`}
+                            className={`border-b border-white/40 px-2 py-2 align-top ${hasError ? "bg-rose-50/70" : ""}`}
                           >
-                            <select
-                              disabled={alreadyExists}
-                              className="w-full border border-gray-300 p-1 rounded mb-1 text-sm"
-                              value={gridData[key]?.subject || ""}
-                              onChange={(e) => {
-                                const subjectId = e.target.value;
-                                const selectedSub = subjectsList.find(
-                                  (s) => s._id === subjectId
-                                );
+                            <div className="rounded-xl border border-white/65 bg-white/70 p-2 shadow-sm backdrop-blur-lg">
+                              <select
+                                disabled={alreadyExists}
+                                className="mb-2 w-full rounded-lg border border-slate-200/90 bg-white/90 px-2.5 py-1.5 text-sm text-slate-700 outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-100"
+                                value={gridData[key]?.subject || ""}
+                                onChange={(e) => {
+                                  const subjectId = e.target.value;
+                                  const selectedSub = subjectsList.find(
+                                    (s) => s._id === subjectId
+                                  );
 
-                                handleCellChange(day, period, "subject", subjectId);
-                                handleCellChange(
-                                  day,
-                                  period,
-                                  "faculty",
-                                  selectedSub?.faculty?._id || ""
-                                );
-                              }}
-                            >
-                              <option value="">- Subject -</option>
-                              {subjectsList.map((sub) => (
-                                <option key={sub._id} value={sub._id}>
-                                  {sub.subjectName}
-                                </option>
-                              ))}
-                            </select>
+                                  handleCellChange(day, period, "subject", subjectId);
+                                  handleCellChange(
+                                    day,
+                                    period,
+                                    "faculty",
+                                    selectedSub?.faculty?._id || ""
+                                  );
+                                }}
+                              >
+                                <option value="">- Subject -</option>
+                                {subjectsList.map((sub) => (
+                                  <option key={sub._id} value={sub._id}>
+                                    {sub.subjectName}
+                                  </option>
+                                ))}
+                              </select>
 
-                            <input
-                              disabled
-                              value={
-                                subjectsList.find(
-                                  (s) => s._id === gridData[key]?.subject
-                                )?.faculty?.name || ""
-                              }
-                              className={`w-full p-1 rounded text-sm ${hasError
-                                  ? "bg-red-100 text-red-600"
-                                  : "bg-gray-100 text-gray-600"
+                              <input
+                                disabled
+                                value={
+                                  subjectsList.find(
+                                    (s) => s._id === gridData[key]?.subject
+                                  )?.faculty?.name || ""
+                                }
+                                className={`w-full rounded-lg border px-2.5 py-1.5 text-sm ${
+                                  hasError
+                                    ? "border-rose-200 bg-rose-100/80 text-rose-700"
+                                    : "border-slate-200 bg-slate-100/80 text-slate-600"
                                 }`}
-                            />
+                                placeholder="Faculty"
+                              />
+                            </div>
                           </td>
                         );
                       })}
@@ -360,26 +413,34 @@ export default function AddTimetable() {
                 </tbody>
               </table>
             </div>
+          </section>
 
-            <div className="text-center">
-              <button
-                onClick={handleSubmit}
-                disabled={loading || alreadyExists}
-                className={`px-6 py-3 text-white rounded-lg shadow-md text-lg ${loading || alreadyExists
-                    ? "bg-gray-400"
-                    : "bg-green-600 hover:bg-green-700"
-                  }`}
-              >
-                {alreadyExists ? "Timetable Already Exists" : loading ? "Saving..." : "Save Timetable"}
-              </button>
-            </div>
-          </>
-        ) : (
-          <p className="text-center text-gray-500 text-lg">
+          <div className="mt-6 text-center">
+            <button
+              onClick={handleSubmit}
+              disabled={loading || alreadyExists}
+              className={`inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(16,185,129,0.3)] transition ${
+                loading || alreadyExists
+                  ? "cursor-not-allowed bg-slate-400"
+                  : "bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700"
+              }`}
+            >
+              <FiSave />
+              {alreadyExists
+                ? "Timetable Already Exists"
+                : loading
+                  ? "Saving..."
+                  : "Save Timetable"}
+            </button>
+          </div>
+        </>
+      ) : (
+        <div className="relative rounded-3xl border border-white/60 bg-white/55 px-6 py-10 text-center shadow-[0_16px_36px_rgba(14,116,144,0.13)] backdrop-blur-2xl">
+          <p className="text-lg font-semibold text-slate-700">
             Select Class and Semester to continue
           </p>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }
